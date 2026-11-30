@@ -1,0 +1,19 @@
+# MATLAB & Simulink generated files
+*.asv
+*.slx.autosave
+*.slxc
+*.mexw64
+slprj/
+sfprj/
+codegen/
+
+# Heavy raw Batemo sweeps (keep in Google Drive)
+data/raw/
+*.mat
+
+# Allow small fitted lookup tables for Controls
+!data/fitted/*.mat
+
+# OS clutter
+.DS_Store
+Thumbs.db
