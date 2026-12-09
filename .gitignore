@@ -8,7 +8,7 @@ sfprj/
 codegen/
 
 # Heavy raw Batemo sweeps (keep in Google Drive)
-data/raw/
+# data/raw/
 *.mat
 
 # Allow small fitted lookup tables for Controls
@@ -17,3 +17,5 @@ data/raw/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+!data/raw/*.mat
