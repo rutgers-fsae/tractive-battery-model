@@ -54,33 +54,33 @@ fprintf('=== V1 Out-of-Sample Validation: %s ===\n', test_file);
 fprintf('Voltage RMSE = %.2f mV | Max Error = %.2f mV\n', rmse_V, max_V);
 fprintf('T_core  RMSE = %.2f degC | T_surf RMSE = %.2f degC\n', rmse_Tc, rmse_Ts);
 
-% 4. Plot Voltage & Temperature vs. Batemo (Dark-Mode Friendly)
-figure('Name', test_file);
+% 4. Plot Voltage & Temperature vs. Batemo (Light-Mode / Docs Friendly)
+figure('Name', test_file, 'Theme', 'light');
 
 subplot(2,2,1);
-plot(t_data, V_data, 'c', 'LineWidth', 1.4); hold on;
-plot(t_data, V_mod, 'r--', 'LineWidth', 1.2); grid on;
+plot(t_data, V_data, 'b', 'LineWidth', 1.4); hold on;
+plot(t_data, V_mod, 'r--', 'LineWidth', 1.3); grid on;
 ylabel('Voltage (V)');
 title(sprintf('Voltage (RMSE = %.1f mV)', rmse_V));
 legend('Batemo', 'V1 Locked', 'Location', 'southwest');
 
 subplot(2,2,3);
-plot(t_data, err_V_mV, 'y', 'LineWidth', 1.1); grid on;
+plot(t_data, err_V_mV, 'Color', [0.4940 0.1840 0.5560], 'LineWidth', 1.2); grid on; % Purple
 xlabel('Time (s)'); ylabel('Error (mV)');
 title('Voltage Residual (V_{model} - V_{Batemo})');
 
 subplot(2,2,2);
-plot(t_data, Tcore_data, 'w', 'LineWidth', 1.4); hold on;
-plot(t_data, Tcore_mod, 'r--', 'LineWidth', 1.2);
-plot(t_data, Tsurf_data, 'c', 'LineWidth', 1.2);
-plot(t_data, Tsurf_mod, 'y--', 'LineWidth', 1.2); grid on;
+plot(t_data, Tcore_data, 'k', 'LineWidth', 1.4); hold on;                           % Black
+plot(t_data, Tcore_mod, 'r--', 'LineWidth', 1.3);                                  % Red dashed
+plot(t_data, Tsurf_data, 'b', 'LineWidth', 1.3);                                   % Blue
+plot(t_data, Tsurf_mod, '--', 'Color', [0 0.55 0.2], 'LineWidth', 1.3); grid on;   % Dark green dashed
 ylabel('Temperature (°C)');
 title(sprintf('Temp (Core = %.2f°C, Surf = %.2f°C)', rmse_Tc, rmse_Ts));
 legend('Batemo T_{core}', 'V1 T_{core}', 'Batemo T_{surf}', 'V1 T_{surf}', 'Location', 'northwest');
 
 subplot(2,2,4);
-plot(t_data, Tcore_mod - Tcore_data, 'r', 'LineWidth', 1.1); hold on;
-plot(t_data, Tsurf_mod - Tsurf_data, 'c', 'LineWidth', 1.1); grid on;
+plot(t_data, Tcore_mod - Tcore_data, 'r', 'LineWidth', 1.2); hold on;
+plot(t_data, Tsurf_mod - Tsurf_data, 'b', 'LineWidth', 1.2); grid on;
 xlabel('Time (s)'); ylabel('Error (°C)');
 title('Temp Residuals (T_{model} - T_{Batemo})');
 legend('T_{core} Error', 'T_{surf} Error', 'Location', 'best');
